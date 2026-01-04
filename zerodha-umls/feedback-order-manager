@@ -1,0 +1,111 @@
+OrderManager plays a role similar to a controller, but it’s better described as an application service or facade. It contains business orchestration logic,
+
+
+❌ OrderManager should NOT expose getters/setters of Order state
+
+This is the most important correction:
+
+OrderManager should orchestrate workflows, not proxy getters/setters.
+
+If someone wants:
+
+quantity
+
+filledQuantity
+
+orderState
+
+They should:
+
+fetch the Order from repository
+
+call getters on the Order
+
+Not go through OrderManager.
+
+
+❌ Constructor creating orders inside OrderManager
+constructorOrder(orders id, orderType, quantity, ...)
+
+
+OrderManager should not construct domain entities directly.
+
+Better:
+
+Use an OrderFactory
+
+Or create Order in controller / service layer, then pass to OrderManager
+
+Otherwise OrderManager becomes a god object.
+
+Lock this in your head:
+
+OrderManager handles order workflows, not order data access.
+
+
+❌ What OrderManager should NOT do
+
+❌ getQuantity
+
+❌ getFilledQuantity
+
+❌ setFilledQuantity
+
+❌ setOrderStatus
+
+❌ updateOrder
+
+❌ store lists of orders
+
+All of that belongs to:
+
+Order (state)
+
+OrderRepository (fetch/save)
+
+
+
+❌ constructOrder(...)
+
+Wrong responsibility
+
+Why:
+
+Order construction = object creation
+
+OrderManager = workflow orchestration
+
+If OrderManager creates Orders, it becomes a god object.
+
+Correct place:
+
+Controller
+
+Factory (OrderFactory)
+
+
+The key distinction (this is the whole point)
+❗ UI needs READ methods
+❗ OrderManager should handle WRITE workflows
+
+These are different responsibilities.
+
+
+One-line rule to remember
+
+OrderManager changes state.
+Query services return data.
+
+
+Final mental model (lock this in)
+
+Repositories are passive.
+Managers are active.
+Reads don’t require managers.
+
+
+
+
+Order placement is synchronous.
+Order execution is asynchronous.
+Delivery mechanism is abstracted by the adapter.

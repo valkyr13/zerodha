@@ -1,0 +1,156 @@
+5️⃣ fundsAvailableToUse(): double
+What you think it does
+
+“How much money do I have to execute this order?”
+
+In simple terms
+
+This is asking:
+
+“Do I have enough money to buy these shares?”
+
+❌ Why this is wrong on Order
+
+Money:
+
+Belongs to account / broker
+
+Not to the order itself
+
+Order should not:
+
+Know user balance
+
+Know margin rules
+
+Where it belongs instead
+
+MarginService
+
+AccountService
+
+❌ Remove from Order.
+
+
+In simple terms
+
+This asks:
+
+“At what price did the market execute my order?”
+
+❌ Why this is wrong on Order
+
+An order:
+
+Is placed before execution
+
+Does not control market price
+
+Execution price:
+
+Comes from trades
+
+Can be multiple prices (partial fills)
+
+Correct modeling
+
+Store execution prices in Trade / Execution
+
+Order only tracks filledQuantity
+
+❌ Remove from Order.
+
+
+7️⃣ getSharesBought(): int
+In simple terms
+
+This asks:
+
+“How many shares did I actually get?”
+
+⚠️ Almost right, but conceptually wrong
+
+Problem:
+
+“Bought” only applies to BUY orders
+
+SELL orders also get executed
+
+Correct neutral term:
+
+filledQuantity
+
+✅ Correct approach
+getFilledQuantity()
+
+
+✔ Belongs on Order.
+
+
+Order describes intent and state, not money, price discovery, or execution mechanics.
+
+
+
+####################################################
+
+
+
+5️⃣ fundsAvailableToUse(): double
+
+In plain words:
+This asks:
+
+“How much money does the user have right now?”
+
+This has nothing to do with Order itself.
+
+
+In plain words:
+This asks:
+
+“How many shares have been executed so far?”
+
+The idea is right, the wording is wrong.
+
+Problems:
+
+“Bought” excludes SELL
+
+Neutral term is needed
+
+
+
+- setInstrumentID()
+
+❌ REMOVE
+
+Reason (simple):
+You cannot turn a TCS order into an INFY order after placing it.
+Instrument is part of intent → immutable.
+
+- setOrderSide()
+
+❌ REMOVE
+
+Reason:
+BUY cannot become SELL. Ever.
+
+- setQuantity()
+
+❌ REMOVE
+
+Reason (important):
+Quantity cannot change after an order is placed in real trading systems.
+
+immutable fields like orderSide, instrumentId, quantity, and orderType are passed via the constructor and never changed.
+
+
+##########################################################
+
+
+order manager
+
+responsibilty is to place orders on the exchange, stores list of orders
+
+it will be a singleton
+and or facade

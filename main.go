@@ -13,7 +13,7 @@ import (
 
 func main() {
 	fmt.Println("initiated program from main")
-	order := models.NewMarketOrder(models.Buy, "GOLD-ETF", "00van-dan000", 100, constants.NSE)
+	order := models.NewMarketOrder(models.Buy, "GOLD-ETF", "00van-dan000", 20, constants.NSE)
 	fmt.Println("order: ", order.Order.Status())
 
 	repo := repository.NewOrderRepository()
